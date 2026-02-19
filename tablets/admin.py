@@ -1,10 +1,10 @@
 # Django
 from django.conf import settings
 from django.contrib import admin
-from django.conf.urls import url
-from django.urls import reverse
+from django.urls import path, reverse
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils.html import format_html
 
 # 3rd Party
 from django_ace import AceWidget
@@ -43,11 +43,10 @@ class ChildInline(admin.TabularInline):
     def admin_name(self, obj):
         try:
             url = reverse("admin:tablets_template_change", args=(obj.pk,))
-            return """<a href="{0}">{1}</a>""".format(url, obj.name)
+            return format_html('<a href="{}">{}</a>', url, obj.name)
         except Exception:
             return obj.name
     admin_name.short_description = "Name"
-    admin_name.allow_tags = True
 
 
 class TemplateAdmin(AceWidgetMixin, MPTTModelAdmin):
@@ -63,7 +62,7 @@ class TemplateAdmin(AceWidgetMixin, MPTTModelAdmin):
     def get_urls(self):
         urls = super(TemplateAdmin, self).get_urls()
         my_urls = [
-            url(r'^(.+)/render/', self.render, name="%s_render" % self.admin_view_info,),
+            path('<path:obj_id>/render/', self.render, name="%s_render" % self.admin_view_info),
         ]
         return my_urls + urls
 

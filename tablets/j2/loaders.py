@@ -3,7 +3,6 @@ from django.conf import settings
 # from django.template import TemplateDoesNotExist
 from django.template.loaders.base import Loader
 from django.template.utils import get_app_template_dirs
-from django.utils import six
 
 from jinja2.exceptions import TemplateNotFound
 

@@ -8,8 +8,6 @@ from tablets.models import Template
 
 class Loader(Loader):
 
-    is_usable = True
-
     def __call__(self, template_name, template_dirs=None):
         return self.load_template(template_name, template_dirs)
 
