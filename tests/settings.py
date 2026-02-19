@@ -1,6 +1,10 @@
 
 import os
 
+DEBUG = True
+
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -38,6 +42,7 @@ TEMPLATES = [
                 'django.template.context_processors.media',
                 'django.template.context_processors.static',
                 'django.template.context_processors.tz',
+                'django.template.context_processors.request',
                 'django.contrib.messages.context_processors.messages',
             ],
             'loaders': [
@@ -57,8 +62,6 @@ SITE_ID = 1
 
 ROOT_URLCONF = "urls"
 
-DEBUG = True
-
 STATIC_URL = '/static/'
 
 SECRET_KEY = 'whatever man these are tests'
@@ -75,6 +78,6 @@ MIDDLEWARE = (
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(os.path.dirname(__file__), 'database.db'),
+        'NAME': ':memory:',
     }
 }

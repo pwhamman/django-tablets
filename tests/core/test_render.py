@@ -23,17 +23,17 @@ class TemplateTester(TestCase):
         )
 
     def test_get_content(self):
-        self.assertEquals(self.parent_template.get_content(), "Hello{% block content %}, {{ name }}{% endblock content %}!")
+        self.assertEqual(self.parent_template.get_content(), "Hello{% block content %}, {{ name }}{% endblock content %}!")
         self.assertIn("dearest ole pal, {{ name }}", self.child_template.get_content())
         self.assertIn("""{%% extends "%s" %%}""" % (self.parent_template.name,), self.child_template.get_content())
 
     def test_parent_render(self):
-        self.assertEquals(self.parent_template.render_default(), "Hello, World!")
-        self.assertEquals(self.parent_template.render(), "Hello, !")
+        self.assertEqual(self.parent_template.render_default(), "Hello, World!")
+        self.assertEqual(self.parent_template.render(), "Hello, !")
 
     def test_child_render(self):
-        self.assertEquals(self.child_template.render_default(), "Hello dearest ole pal, Marco Polo!")
-        self.assertEquals(self.child_template.render(), "Hello dearest ole pal, !")
+        self.assertEqual(self.child_template.render_default(), "Hello dearest ole pal, Marco Polo!")
+        self.assertEqual(self.child_template.render(), "Hello dearest ole pal, !")
 
     def test_template_loading(self):
         tmpl = get_template(self.parent_template.name)
@@ -77,4 +77,4 @@ class Jinja2Tester(TestCase):
         )
 
     def test_child_jinja2_render(self):
-        self.assertEquals("<p>This is a Jinja2 Template!</p> PARENT CHILD", self.j2template_child.render())
+        self.assertEqual("<p>This is a Jinja2 Template!</p> PARENT CHILD", self.j2template_child.render())
